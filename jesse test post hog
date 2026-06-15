@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PostHog Demo</title>
+</head>
+<body>
+  <h1>Demo App</h1>
+
+  <button id="signup">Sign Up</button>
+  <button id="upgrade">Upgrade Plan</button>
+
+  <script>
+    !function(t,e){/* PostHog snippet */}();
+
+    posthog.init('YOUR_PROJECT_API_KEY', {
+      api_host: 'https://us.i.posthog.com'
+    });
+
+    document.getElementById('signup').onclick = () => {
+      posthog.capture('user_signed_up');
+    };
+
+    document.getElementById('upgrade').onclick = () => {
+      posthog.capture('plan_upgraded');
+    };
+  </script>
+</body>
+</html>
